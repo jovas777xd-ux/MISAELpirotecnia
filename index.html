@@ -1540,8 +1540,15 @@ document
 mobileSectionObserver.observe(section);
 });
 
+// Las etiquetas originales se conservan, pero el inventario visible
+// se obtiene de Supabase para respetar los cambios y permisos RLS.
+const productosOriginales = products.slice();
+products.length = 0;
 renderProducts();
 updateCart();
 </script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="admin/config.js?v=1"></script>
+<script src="catalogo-supabase.js?v=1"></script>
 </body>
 </html>
