@@ -23,7 +23,8 @@ grant usage on schema public to anon, authenticated;
 grant select on public.misael_administradores to authenticated;
 grant select on public.misael_productos to anon, authenticated;
 grant insert, update, delete on public.misael_productos to authenticated;
-grant usage, select on all sequences in schema public to authenticated;
+-- Solo la secuencia de Misael, nunca las de otros catálogos.
+grant usage, select on sequence public.misael_productos_id_seq to authenticated;
 
 drop policy if exists "misael_admin_se_ve" on public.misael_administradores;
 create policy "misael_admin_se_ve" on public.misael_administradores
